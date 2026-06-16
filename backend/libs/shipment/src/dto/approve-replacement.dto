@@ -1,0 +1,45 @@
+import { IsNotEmpty, IsEnum, IsOptional, IsString, IsUUID, IsNumber } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { StockReplacementStatus } from '../enums';
+
+export class ApproveReplacementDto {
+  @ApiProperty({ description: '审批结果', enum: StockReplacementStatus })
+  @IsEnum([StockReplacementStatus.APPROVED, StockReplacementStatus.REJECTED])
+  @IsNotEmpty()
+  status: StockReplacementStatus.APPROVED | StockReplacementStatus.REJECTED;
+
+  @ApiPropertyOptional({ description: '已选替换商品ID（通过时必填）' })
+  @IsOptional()
+  @IsUUID()
+  selectedReplacementId?: string;
+
+  @ApiPropertyOptional({ description: '已选替换商品名称' })
+  @IsOptional()
+  @IsString()
+  selectedReplacementName?: string;
+
+  @ApiPropertyOptional({ description: '已选替换商品SKU' })
+  @IsOptional()
+  @IsString()
+  selectedSku?: string;
+
+  @ApiPropertyOptional({ description: '替换数量' })
+  @IsOptional()
+  @IsNumber()
+  replacementQuantity?: number;
+
+  @ApiPropertyOptional({ description: '审批意见' })
+  @IsOptional()
+  @IsString()
+  approvalRemark?: string;
+
+  @ApiPropertyOptional({ description: '拒绝原因（拒绝时必填）' })
+  @IsOptional()
+  @IsString()
+  rejectReason?: string;
+
+  @ApiProperty({ description: '审批人ID' })
+  @IsUUID()
+  @IsNotEmpty()
+  approvedBy: string;
+}

@@ -1,0 +1,57 @@
+import { ShippingLabelFormat } from '../enums';
+
+export interface ILabelGenerationResult {
+  success: boolean;
+  batchId: string;
+  labelNo?: string;
+  trackingNumber?: string;
+  fileUrl?: string;
+  error?: string;
+}
+
+export interface IBatchLabelGenerationResult {
+  total: number;
+  successCount: number;
+  failedCount: number;
+  results: ILabelGenerationResult[];
+  mergedFileUrl?: string;
+  format: ShippingLabelFormat;
+}
+
+export interface ILabelData {
+  labelNo: string;
+  carrierCode: string;
+  carrierName: string;
+  trackingNumber: string;
+  sender: {
+    name: string;
+    phone: string;
+    address: {
+      province: string;
+      city: string;
+      district: string;
+      detail: string;
+      zipCode?: string;
+    };
+  };
+  recipient: {
+    name: string;
+    phone: string;
+    address: {
+      province: string;
+      city: string;
+      district: string;
+      detail: string;
+      zipCode?: string;
+    };
+  };
+  goods: {
+    name: string;
+    quantity: number;
+    weight?: number;
+    volume?: number;
+    declaredValue?: number;
+  };
+  shippingFee: number;
+  createdAt: Date;
+}

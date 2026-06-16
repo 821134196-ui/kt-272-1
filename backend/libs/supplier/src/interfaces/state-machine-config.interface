@@ -1,0 +1,111 @@
+import { SupplierStatus, SupplierOrderStatus, ProductionPlanStatus } from '../enums';
+import { IStateMachineConfig } from '@giftbox/common';
+
+export const supplierStateMachineConfig: IStateMachineConfig<SupplierStatus> = {
+  name: 'SupplierStateMachine',
+  initialState: SupplierStatus.PENDING,
+  transitions: [
+    {
+      from: SupplierStatus.PENDING,
+      to: SupplierStatus.ACTIVE,
+    },
+    {
+      from: SupplierStatus.PENDING,
+      to: SupplierStatus.BLACKLISTED,
+    },
+    {
+      from: SupplierStatus.ACTIVE,
+      to: SupplierStatus.INACTIVE,
+    },
+    {
+      from: SupplierStatus.ACTIVE,
+      to: SupplierStatus.SUSPENDED,
+    },
+    {
+      from: SupplierStatus.ACTIVE,
+      to: SupplierStatus.BLACKLISTED,
+    },
+    {
+      from: SupplierStatus.INACTIVE,
+      to: SupplierStatus.ACTIVE,
+    },
+    {
+      from: SupplierStatus.SUSPENDED,
+      to: SupplierStatus.ACTIVE,
+    },
+    {
+      from: SupplierStatus.SUSPENDED,
+      to: SupplierStatus.BLACKLISTED,
+    },
+  ],
+};
+
+export const supplierOrderStateMachineConfig: IStateMachineConfig<SupplierOrderStatus> = {
+  name: 'SupplierOrderStateMachine',
+  initialState: SupplierOrderStatus.PENDING,
+  transitions: [
+    {
+      from: SupplierOrderStatus.PENDING,
+      to: SupplierOrderStatus.ACCEPTED,
+    },
+    {
+      from: SupplierOrderStatus.PENDING,
+      to: SupplierOrderStatus.REJECTED,
+    },
+    {
+      from: SupplierOrderStatus.PENDING,
+      to: SupplierOrderStatus.CANCELLED,
+    },
+    {
+      from: SupplierOrderStatus.ACCEPTED,
+      to: SupplierOrderStatus.STOCKING,
+    },
+    {
+      from: SupplierOrderStatus.ACCEPTED,
+      to: SupplierOrderStatus.CANCELLED,
+    },
+    {
+      from: SupplierOrderStatus.STOCKING,
+      to: SupplierOrderStatus.SHIPPED,
+    },
+    {
+      from: SupplierOrderStatus.STOCKING,
+      to: SupplierOrderStatus.CANCELLED,
+    },
+    {
+      from: SupplierOrderStatus.SHIPPED,
+      to: SupplierOrderStatus.COMPLETED,
+    },
+  ],
+};
+
+export const productionPlanStateMachineConfig: IStateMachineConfig<ProductionPlanStatus> = {
+  name: 'ProductionPlanStateMachine',
+  initialState: ProductionPlanStatus.DRAFT,
+  transitions: [
+    {
+      from: ProductionPlanStatus.DRAFT,
+      to: ProductionPlanStatus.PENDING,
+    },
+    {
+      from: ProductionPlanStatus.DRAFT,
+      to: ProductionPlanStatus.CANCELLED,
+    },
+    {
+      from: ProductionPlanStatus.PENDING,
+      to: ProductionPlanStatus.IN_PRODUCTION,
+    },
+    {
+      from: ProductionPlanStatus.PENDING,
+      to: ProductionPlanStatus.CANCELLED,
+    },
+    {
+      from: ProductionPlanStatus.IN_PRODUCTION,
+      to: ProductionPlanStatus.COMPLETED,
+    },
+    {
+      from: ProductionPlanStatus.IN_PRODUCTION,
+      to: ProductionPlanStatus.CANCELLED,
+    },
+  ],
+};

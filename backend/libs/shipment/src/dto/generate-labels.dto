@@ -1,0 +1,39 @@
+import { IsNotEmpty, IsEnum, IsArray, IsUUID, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ShippingLabelFormat } from '../enums';
+
+export class GenerateLabelsDto {
+  @ApiProperty({ description: '批次ID列表' })
+  @IsArray()
+  @IsUUID('4', { each: true })
+  @IsNotEmpty()
+  batchIds: string[];
+
+  @ApiProperty({ description: '标签格式', enum: ShippingLabelFormat })
+  @IsEnum(ShippingLabelFormat)
+  format: ShippingLabelFormat = ShippingLabelFormat.PDF;
+
+  @ApiPropertyOptional({ description: '发件人姓名' })
+  @IsOptional()
+  @IsString()
+  senderName?: string;
+
+  @ApiPropertyOptional({ description: '发件人电话' })
+  @IsOptional()
+  @IsString()
+  senderPhone?: string;
+
+  @ApiPropertyOptional({ description: '发件人地址' })
+  @IsOptional()
+  senderAddress?: {
+    province: string;
+    city: string;
+    district: string;
+    detail: string;
+    zipCode?: string;
+  };
+
+  @ApiPropertyOptional({ description: '是否合并打印' })
+  @IsOptional()
+  mergePrint?: boolean;
+}

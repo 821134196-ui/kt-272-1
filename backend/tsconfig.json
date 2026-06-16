@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "forceConsistentCasingInFileNames": false,
+    "noFallthroughCasesInSwitch": false,
+    "resolveJsonModule": true,
+    "paths": {
+      "@giftbox/common": ["libs/common/src/index.ts"],
+      "@giftbox/giftbox-config": ["libs/giftbox-config/src/index.ts"],
+      "@giftbox/employee-address": ["libs/employee-address/src/index.ts"],
+      "@giftbox/enterprise-order": ["libs/enterprise-order/src/index.ts"],
+      "@giftbox/approval": ["libs/approval/src/index.ts"],
+      "@giftbox/shipment": ["libs/shipment/src/index.ts"],
+      "@giftbox/supplier": ["libs/supplier/src/index.ts"],
+      "@giftbox/finance": ["libs/finance/src/index.ts"],
+      "@giftbox/auth": ["libs/auth/src/index.ts"],
+      "@giftbox/after-sales": ["libs/after-sales/src/index.ts"]
+    }
+  },
+  "references": [
+    { "path": "./libs/common/tsconfig.lib.json" },
+    { "path": "./libs/giftbox-config/tsconfig.lib.json" },
+    { "path": "./libs/employee-address/tsconfig.lib.json" },
+    { "path": "./libs/enterprise-order/tsconfig.lib.json" },
+    { "path": "./libs/approval/tsconfig.lib.json" },
+    { "path": "./libs/shipment/tsconfig.lib.json" },
+    { "path": "./libs/supplier/tsconfig.lib.json" },
+    { "path": "./libs/finance/tsconfig.lib.json" },
+    { "path": "./libs/auth/tsconfig.lib.json" },
+    { "path": "./libs/after-sales/tsconfig.lib.json" }
+  ]
+}

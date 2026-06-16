@@ -1,0 +1,43 @@
+import { ProductionPlanStatus, SupplierOrderStatus } from '../enums';
+
+export interface ICreateProductionPlanItem {
+  itemId: string;
+  itemName: string;
+  sku: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+export interface IUpdateDeliveryDto {
+  itemId: string;
+  deliveredQuantity: number;
+  remark?: string;
+}
+
+export interface IProductionPlanStats {
+  totalPlans: number;
+  draftCount: number;
+  pendingCount: number;
+  inProductionCount: number;
+  completedCount: number;
+  cancelledCount: number;
+  totalQuantity: number;
+  deliveredQuantity: number;
+  totalAmount: number;
+}
+
+export interface IOrderAcceptanceDto {
+  planId: string;
+  supplierId: string;
+  operatorId?: string;
+  operatorName?: string;
+  remark?: string;
+}
+
+export interface IOrderShippingDto {
+  planId: string;
+  trackingNumber?: string;
+  logisticsCompany?: string;
+  shippedAt?: Date;
+  remark?: string;
+}

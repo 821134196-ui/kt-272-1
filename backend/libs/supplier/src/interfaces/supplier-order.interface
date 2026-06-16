@@ -1,0 +1,43 @@
+import { SupplierOrderStatus } from '../enums';
+
+export interface ISupplierOrderProgress {
+  planId: string;
+  planNo: string;
+  orderId?: string;
+  orderNo?: string;
+  supplierId: string;
+  supplierName: string;
+  orderStatus: SupplierOrderStatus;
+  totalQuantity: number;
+  deliveredQuantity: number;
+  deliveryProgress: number;
+  totalAmount: number;
+  acceptedAt?: Date;
+  shippedAt?: Date;
+  expectedArrivalDate?: Date;
+  actualArrivalDate?: Date;
+  itemDetails: Array<{
+    itemId: string;
+    itemName: string;
+    sku: string;
+    quantity: number;
+    deliveredQuantity?: number;
+    unitPrice: number;
+    subtotal: number;
+  }>;
+}
+
+export interface ISupplierPerformance {
+  supplierId: string;
+  supplierName: string;
+  supplierCode: string;
+  level: string;
+  totalOrders: number;
+  completedOrders: number;
+  cancelledOrders: number;
+  rejectedOrders: number;
+  onTimeRate: number;
+  averageDeliveryDays: number;
+  rating: number;
+  totalAmount: number;
+}

@@ -1,0 +1,20 @@
+import { IsOptional, IsString, IsUUID } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { PaginationDto } from '@giftbox/common';
+
+export class TrackingQueryDto extends PaginationDto {
+  @ApiPropertyOptional({ description: '批次ID' })
+  @IsOptional()
+  @IsUUID()
+  batchId?: string;
+
+  @ApiPropertyOptional({ description: '快递单号' })
+  @IsOptional()
+  @IsString()
+  trackingNumber?: string;
+
+  @ApiPropertyOptional({ description: '快递公司编码' })
+  @IsOptional()
+  @IsString()
+  carrierCode?: string;
+}

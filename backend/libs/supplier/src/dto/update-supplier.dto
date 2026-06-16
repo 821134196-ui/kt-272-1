@@ -1,0 +1,99 @@
+import { IsOptional, IsString, IsEmail, IsEnum, IsNumber, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { SupplierStatus, PaymentTerms } from '../enums';
+import { SupplierLevel } from '../config/supplier.config';
+import { IAddress } from '@giftbox/common';
+
+export class UpdateSupplierDto {
+  @ApiPropertyOptional({ description: '供应商名称' })
+  @IsOptional()
+  @IsString()
+  supplierName?: string;
+
+  @ApiPropertyOptional({ description: '供应商简称' })
+  @IsOptional()
+  @IsString()
+  shortName?: string;
+
+  @ApiPropertyOptional({ description: '供应商状态', enum: SupplierStatus })
+  @IsOptional()
+  @IsEnum(SupplierStatus)
+  status?: SupplierStatus;
+
+  @ApiPropertyOptional({ description: '供应商等级', enum: SupplierLevel })
+  @IsOptional()
+  @IsEnum(SupplierLevel)
+  level?: SupplierLevel;
+
+  @ApiPropertyOptional({ description: '联系人姓名' })
+  @IsOptional()
+  @IsString()
+  contactName?: string;
+
+  @ApiPropertyOptional({ description: '联系人电话' })
+  @IsOptional()
+  @IsString()
+  contactPhone?: string;
+
+  @ApiPropertyOptional({ description: '联系人邮箱' })
+  @IsOptional()
+  @IsEmail()
+  contactEmail?: string;
+
+  @ApiPropertyOptional({ description: '供应商地址' })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => Object)
+  address?: IAddress;
+
+  @ApiPropertyOptional({ description: '营业执照号' })
+  @IsOptional()
+  @IsString()
+  businessLicense?: string;
+
+  @ApiPropertyOptional({ description: '税务登记号' })
+  @IsOptional()
+  @IsString()
+  taxRegistrationNo?: string;
+
+  @ApiPropertyOptional({ description: '开户银行' })
+  @IsOptional()
+  @IsString()
+  bankName?: string;
+
+  @ApiPropertyOptional({ description: '银行账号' })
+  @IsOptional()
+  @IsString()
+  bankAccount?: string;
+
+  @ApiPropertyOptional({ description: '付款条件', enum: PaymentTerms })
+  @IsOptional()
+  @IsEnum(PaymentTerms)
+  paymentTerms?: PaymentTerms;
+
+  @ApiPropertyOptional({ description: '信用额度' })
+  @IsOptional()
+  @IsNumber()
+  creditLimit?: number;
+
+  @ApiPropertyOptional({ description: '生产周期（天）' })
+  @IsOptional()
+  @IsNumber()
+  productionCycle?: number;
+
+  @ApiPropertyOptional({ description: '配送周期（天）' })
+  @IsOptional()
+  @IsNumber()
+  deliveryCycle?: number;
+
+  @ApiPropertyOptional({ description: '最小起订量' })
+  @IsOptional()
+  @IsNumber()
+  minOrderQuantity?: number;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

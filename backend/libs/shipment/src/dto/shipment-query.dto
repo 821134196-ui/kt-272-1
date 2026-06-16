@@ -1,0 +1,41 @@
+import { IsOptional, IsString, IsUUID, IsEnum, IsDateString } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { PaginationDto } from '@giftbox/common';
+import { ShipmentStatus } from '../enums';
+
+export class ShipmentQueryDto extends PaginationDto {
+  @ApiPropertyOptional({ description: '订单ID' })
+  @IsOptional()
+  @IsUUID()
+  orderId?: string;
+
+  @ApiPropertyOptional({ description: '订单编号' })
+  @IsOptional()
+  @IsString()
+  orderNo?: string;
+
+  @ApiPropertyOptional({ description: '发货状态', enum: ShipmentStatus })
+  @IsOptional()
+  @IsEnum(ShipmentStatus)
+  status?: ShipmentStatus;
+
+  @ApiPropertyOptional({ description: '收件人姓名' })
+  @IsOptional()
+  @IsString()
+  recipientName?: string;
+
+  @ApiPropertyOptional({ description: '收件人电话' })
+  @IsOptional()
+  @IsString()
+  recipientPhone?: string;
+
+  @ApiPropertyOptional({ description: '创建开始日期' })
+  @IsOptional()
+  @IsDateString()
+  startDate?: string;
+
+  @ApiPropertyOptional({ description: '创建结束日期' })
+  @IsOptional()
+  @IsDateString()
+  endDate?: string;
+}

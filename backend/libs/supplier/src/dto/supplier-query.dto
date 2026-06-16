@@ -1,0 +1,110 @@
+import { IsOptional, IsString, IsEnum, IsDateString, IsUUID } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { PaginationDto } from '@giftbox/common';
+import { SupplierStatus, SupplierOrderStatus } from '../enums';
+import { SupplierLevel } from '../config/supplier.config';
+
+export class SupplierQueryDto extends PaginationDto {
+  @ApiPropertyOptional({ description: '供应商编码' })
+  @IsOptional()
+  @IsString()
+  supplierCode?: string;
+
+  @ApiPropertyOptional({ description: '供应商名称' })
+  @IsOptional()
+  @IsString()
+  supplierName?: string;
+
+  @ApiPropertyOptional({ description: '供应商状态', enum: SupplierStatus })
+  @IsOptional()
+  @IsEnum(SupplierStatus)
+  status?: SupplierStatus;
+
+  @ApiPropertyOptional({ description: '供应商等级', enum: SupplierLevel })
+  @IsOptional()
+  @IsEnum(SupplierLevel)
+  level?: SupplierLevel;
+
+  @ApiPropertyOptional({ description: '联系人姓名' })
+  @IsOptional()
+  @IsString()
+  contactName?: string;
+
+  @ApiPropertyOptional({ description: '联系人电话' })
+  @IsOptional()
+  @IsString()
+  contactPhone?: string;
+
+  @ApiPropertyOptional({ description: '创建开始日期' })
+  @IsOptional()
+  @IsDateString()
+  startDate?: string;
+
+  @ApiPropertyOptional({ description: '创建结束日期' })
+  @IsOptional()
+  @IsDateString()
+  endDate?: string;
+}
+
+export class ProductionPlanQueryDto extends PaginationDto {
+  @ApiPropertyOptional({ description: '供应商ID' })
+  @IsOptional()
+  @IsUUID()
+  supplierId?: string;
+
+  @ApiPropertyOptional({ description: '订单ID' })
+  @IsOptional()
+  @IsUUID()
+  orderId?: string;
+
+  @ApiPropertyOptional({ description: '生产计划编号' })
+  @IsOptional()
+  @IsString()
+  planNo?: string;
+
+  @ApiPropertyOptional({ description: '计划状态', enum: SupplierOrderStatus })
+  @IsOptional()
+  @IsEnum(SupplierOrderStatus)
+  orderStatus?: SupplierOrderStatus;
+
+  @ApiPropertyOptional({ description: '创建开始日期' })
+  @IsOptional()
+  @IsDateString()
+  startDate?: string;
+
+  @ApiPropertyOptional({ description: '创建结束日期' })
+  @IsOptional()
+  @IsDateString()
+  endDate?: string;
+}
+
+export class SupplierItemQueryDto extends PaginationDto {
+  @ApiPropertyOptional({ description: '供应商ID' })
+  @IsOptional()
+  @IsUUID()
+  supplierId?: string;
+
+  @ApiPropertyOptional({ description: '商品ID' })
+  @IsOptional()
+  @IsUUID()
+  itemId?: string;
+
+  @ApiPropertyOptional({ description: '商品名称' })
+  @IsOptional()
+  @IsString()
+  itemName?: string;
+
+  @ApiPropertyOptional({ description: 'SKU' })
+  @IsOptional()
+  @IsString()
+  sku?: string;
+
+  @ApiPropertyOptional({ description: '商品分类' })
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiPropertyOptional({ description: '是否启用' })
+  @IsOptional()
+  isActive?: boolean;
+}

@@ -1,0 +1,44 @@
+import { IsOptional, IsString, IsUUID, IsNumber, IsEnum } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ShipmentStatus } from '../enums';
+import { IAddress } from '@giftbox/common';
+
+export class UpdateShipmentDto {
+  @ApiPropertyOptional({ description: '发货状态', enum: ShipmentStatus })
+  @IsOptional()
+  @IsEnum(ShipmentStatus)
+  status?: ShipmentStatus;
+
+  @ApiPropertyOptional({ description: '收件人姓名' })
+  @IsOptional()
+  @IsString()
+  recipientName?: string;
+
+  @ApiPropertyOptional({ description: '收件人电话' })
+  @IsOptional()
+  @IsString()
+  recipientPhone?: string;
+
+  @ApiPropertyOptional({ description: '收件地址' })
+  @IsOptional()
+  recipientAddress?: IAddress;
+
+  @ApiPropertyOptional({ description: '商品总数' })
+  @IsOptional()
+  @IsNumber()
+  totalQuantity?: number;
+
+  @ApiPropertyOptional({ description: '批次总数' })
+  @IsOptional()
+  @IsNumber()
+  batchCount?: number;
+
+  @ApiPropertyOptional({ description: '预计送达日期' })
+  @IsOptional()
+  estimatedDeliveryDate?: Date;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

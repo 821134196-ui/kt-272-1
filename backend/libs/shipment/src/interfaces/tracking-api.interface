@@ -1,0 +1,44 @@
+import { TrackingEventType } from '../enums';
+
+export interface ITrackingApiRequest {
+  carrierCode: string;
+  trackingNumber: string;
+  phone?: string;
+}
+
+export interface ITrackingApiResponse {
+  success: boolean;
+  carrierCode: string;
+  trackingNumber: string;
+  status: string;
+  latestEvent?: ITrackingEvent;
+  events: ITrackingEvent[];
+  estimatedDeliveryDate?: Date;
+  rawResponse?: any;
+}
+
+export interface ITrackingEvent {
+  eventType: TrackingEventType;
+  eventDescription: string;
+  eventTime: Date;
+  eventLocation?: string;
+  courierName?: string;
+  courierPhone?: string;
+  signedBy?: string;
+  exceptionInfo?: string;
+}
+
+export interface ITrackingSubscribeRequest {
+  carrierCode: string;
+  trackingNumber: string;
+  callbackUrl: string;
+  phone?: string;
+}
+
+export interface ITrackingSubscribeResponse {
+  success: boolean;
+  carrierCode: string;
+  trackingNumber: string;
+  subscribed: boolean;
+  message?: string;
+}

@@ -1,0 +1,40 @@
+import { IsNotEmpty, IsEnum, IsOptional, IsString, IsUUID } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ShipmentBatchStatus } from '../enums';
+
+export class UpdateBatchStatusDto {
+  @ApiProperty({ description: '目标状态', enum: ShipmentBatchStatus })
+  @IsEnum(ShipmentBatchStatus)
+  @IsNotEmpty()
+  status: ShipmentBatchStatus;
+
+  @ApiPropertyOptional({ description: '快递公司编码' })
+  @IsOptional()
+  @IsString()
+  carrierCode?: string;
+
+  @ApiPropertyOptional({ description: '快递单号' })
+  @IsOptional()
+  @IsString()
+  trackingNumber?: string;
+
+  @ApiPropertyOptional({ description: '失败原因' })
+  @IsOptional()
+  @IsString()
+  failureReason?: string;
+
+  @ApiPropertyOptional({ description: '操作人ID' })
+  @IsOptional()
+  @IsUUID()
+  operatorId?: string;
+
+  @ApiPropertyOptional({ description: '操作人姓名' })
+  @IsOptional()
+  @IsString()
+  operatorName?: string;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

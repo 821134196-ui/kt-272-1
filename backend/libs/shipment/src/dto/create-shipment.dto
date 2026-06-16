@@ -1,0 +1,104 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsArray, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IAddress } from '@giftbox/common';
+
+class BatchItemDto {
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '商品名称' })
+  @IsString()
+  itemName: string;
+
+  @ApiProperty({ description: 'SKU' })
+  @IsString()
+  sku: string;
+
+  @ApiProperty({ description: '数量' })
+  @IsNumber()
+  quantity: number;
+
+  @ApiPropertyOptional({ description: '单价' })
+  @IsOptional()
+  @IsNumber()
+  price?: number;
+}
+
+class ShipmentBatchDto {
+  @ApiProperty({ description: '批次号' })
+  @IsNumber()
+  batchNumber: number;
+
+  @ApiProperty({ description: '数量' })
+  @IsNumber()
+  quantity: number;
+
+  @ApiPropertyOptional({ description: '仓库ID' })
+  @IsOptional()
+  @IsUUID()
+  warehouseId?: string;
+
+  @ApiPropertyOptional({ description: '仓库名称' })
+  @IsOptional()
+  @IsString()
+  warehouseName?: string;
+
+  @ApiPropertyOptional({ description: '商品明细' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => BatchItemDto)
+  itemDetails?: BatchItemDto[];
+}
+
+export class CreateShipmentDto {
+  @ApiProperty({ description: '订单ID' })
+  @IsUUID()
+  orderId: string;
+
+  @ApiProperty({ description: '订单编号' })
+  @IsString()
+  @IsNotEmpty()
+  orderNo: string;
+
+  @ApiProperty({ description: '收件人姓名' })
+  @IsString()
+  @IsNotEmpty()
+  recipientName: string;
+
+  @ApiProperty({ description: '收件人电话' })
+  @IsString()
+  @IsNotEmpty()
+  recipientPhone: string;
+
+  @ApiProperty({ description: '收件地址' })
+  @ValidateNested()
+  @Type(() => Object)
+  recipientAddress: IAddress;
+
+  @ApiProperty({ description: '商品总数' })
+  @IsNumber()
+  totalQuantity: number;
+
+  @ApiProperty({ description: '批次总数' })
+  @IsNumber()
+  batchCount: number;
+
+  @ApiPropertyOptional({ description: '分批发货批次' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ShipmentBatchDto)
+  batches?: ShipmentBatchDto[];
+
+  @ApiPropertyOptional({ description: '预计送达日期' })
+  @IsOptional()
+  estimatedDeliveryDate?: Date;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

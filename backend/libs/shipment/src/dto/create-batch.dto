@@ -1,0 +1,67 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsArray, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+class BatchItemDto {
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '商品名称' })
+  @IsString()
+  itemName: string;
+
+  @ApiProperty({ description: 'SKU' })
+  @IsString()
+  sku: string;
+
+  @ApiProperty({ description: '数量' })
+  @IsNumber()
+  quantity: number;
+
+  @ApiPropertyOptional({ description: '单价' })
+  @IsOptional()
+  @IsNumber()
+  price?: number;
+}
+
+export class CreateBatchDto {
+  @ApiProperty({ description: '发货单ID' })
+  @IsUUID()
+  shipmentId: string;
+
+  @ApiProperty({ description: '批次号' })
+  @IsNumber()
+  batchNumber: number;
+
+  @ApiProperty({ description: '数量' })
+  @IsNumber()
+  quantity: number;
+
+  @ApiPropertyOptional({ description: '仓库ID' })
+  @IsOptional()
+  @IsUUID()
+  warehouseId?: string;
+
+  @ApiPropertyOptional({ description: '仓库名称' })
+  @IsOptional()
+  @IsString()
+  warehouseName?: string;
+
+  @ApiPropertyOptional({ description: '快递公司' })
+  @IsOptional()
+  @IsString()
+  carrierCode?: string;
+
+  @ApiPropertyOptional({ description: '商品明细' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => BatchItemDto)
+  itemDetails?: BatchItemDto[];
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

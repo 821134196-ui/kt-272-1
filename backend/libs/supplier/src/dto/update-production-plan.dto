@@ -1,0 +1,105 @@
+import { IsOptional, IsString, IsArray, ValidateNested, IsDateString, IsEnum, IsNumber } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ProductionPlanStatus, SupplierOrderStatus } from '../enums';
+
+class UpdateProductionPlanItemDto {
+  @ApiPropertyOptional({ description: '商品ID' })
+  @IsOptional()
+  @IsString()
+  itemId?: string;
+
+  @ApiPropertyOptional({ description: '商品名称' })
+  @IsOptional()
+  @IsString()
+  itemName?: string;
+
+  @ApiPropertyOptional({ description: 'SKU' })
+  @IsOptional()
+  @IsString()
+  sku?: string;
+
+  @ApiPropertyOptional({ description: '数量' })
+  @IsOptional()
+  @IsNumber()
+  quantity?: number;
+
+  @ApiPropertyOptional({ description: '单价' })
+  @IsOptional()
+  @IsNumber()
+  unitPrice?: number;
+
+  @ApiPropertyOptional({ description: '已交付数量' })
+  @IsOptional()
+  @IsNumber()
+  deliveredQuantity?: number;
+}
+
+export class UpdateProductionPlanDto {
+  @ApiPropertyOptional({ description: '计划状态', enum: ProductionPlanStatus })
+  @IsOptional()
+  @IsEnum(ProductionPlanStatus)
+  status?: ProductionPlanStatus;
+
+  @ApiPropertyOptional({ description: '订单状态', enum: SupplierOrderStatus })
+  @IsOptional()
+  @IsEnum(SupplierOrderStatus)
+  orderStatus?: SupplierOrderStatus;
+
+  @ApiPropertyOptional({ description: '商品明细' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => UpdateProductionPlanItemDto)
+  itemDetails?: UpdateProductionPlanItemDto[];
+
+  @ApiPropertyOptional({ description: '计划开始日期' })
+  @IsOptional()
+  @IsDateString()
+  planStartDate?: string;
+
+  @ApiPropertyOptional({ description: '计划完成日期' })
+  @IsOptional()
+  @IsDateString()
+  planEndDate?: string;
+
+  @ApiPropertyOptional({ description: '实际开始日期' })
+  @IsOptional()
+  @IsDateString()
+  actualStartDate?: string;
+
+  @ApiPropertyOptional({ description: '实际完成日期' })
+  @IsOptional()
+  @IsDateString()
+  actualEndDate?: string;
+
+  @ApiPropertyOptional({ description: '预计到货时间' })
+  @IsOptional()
+  @IsDateString()
+  expectedArrivalDate?: string;
+
+  @ApiPropertyOptional({ description: '实际到货时间' })
+  @IsOptional()
+  @IsDateString()
+  actualArrivalDate?: string;
+
+  @ApiPropertyOptional({ description: '物流单号' })
+  @IsOptional()
+  @IsString()
+  trackingNumber?: string;
+
+  @ApiPropertyOptional({ description: '物流公司' })
+  @IsOptional()
+  @IsString()
+  logisticsCompany?: string;
+
+  @ApiPropertyOptional({ description: '拒绝原因' })
+  @IsOptional()
+  @IsString()
+  rejectReason?: string;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

@@ -1,0 +1,97 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsArray, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+class SuggestedReplacementDto {
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '商品名称' })
+  @IsString()
+  itemName: string;
+
+  @ApiProperty({ description: 'SKU' })
+  @IsString()
+  sku: string;
+
+  @ApiProperty({ description: '价格' })
+  @IsNumber()
+  price: number;
+
+  @ApiProperty({ description: '匹配度' })
+  @IsNumber()
+  matchScore: number;
+
+  @ApiProperty({ description: '是否有库存' })
+  inStock: boolean;
+}
+
+export class CreateReplacementDto {
+  @ApiProperty({ description: '发货单ID' })
+  @IsUUID()
+  shipmentId: string;
+
+  @ApiProperty({ description: '订单ID' })
+  @IsUUID()
+  orderId: string;
+
+  @ApiProperty({ description: '原商品ID' })
+  @IsUUID()
+  originalItemId: string;
+
+  @ApiProperty({ description: '原商品名称' })
+  @IsString()
+  @IsNotEmpty()
+  originalItemName: string;
+
+  @ApiProperty({ description: '原商品SKU' })
+  @IsString()
+  @IsNotEmpty()
+  originalSku: string;
+
+  @ApiProperty({ description: '原商品数量' })
+  @IsNumber()
+  originalQuantity: number;
+
+  @ApiPropertyOptional({ description: '缺货原因' })
+  @IsOptional()
+  @IsString()
+  stockoutReason?: string;
+
+  @ApiPropertyOptional({ description: '推荐替换商品' })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => SuggestedReplacementDto)
+  suggestedReplacements?: SuggestedReplacementDto[];
+
+  @ApiPropertyOptional({ description: '已选替换商品ID' })
+  @IsOptional()
+  @IsUUID()
+  selectedReplacementId?: string;
+
+  @ApiPropertyOptional({ description: '已选替换商品名称' })
+  @IsOptional()
+  @IsString()
+  selectedReplacementName?: string;
+
+  @ApiPropertyOptional({ description: '已选替换商品SKU' })
+  @IsOptional()
+  @IsString()
+  selectedSku?: string;
+
+  @ApiPropertyOptional({ description: '替换数量' })
+  @IsOptional()
+  @IsNumber()
+  replacementQuantity?: number;
+
+  @ApiPropertyOptional({ description: '是否需要审批' })
+  @IsOptional()
+  approvalRequired?: boolean;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

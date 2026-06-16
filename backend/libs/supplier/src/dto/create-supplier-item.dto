@@ -1,0 +1,81 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsBoolean, IsObject } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+export class CreateSupplierItemDto {
+  @ApiProperty({ description: '供应商ID' })
+  @IsUUID()
+  supplierId: string;
+
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '商品名称' })
+  @IsString()
+  @IsNotEmpty()
+  itemName: string;
+
+  @ApiProperty({ description: '商品SKU' })
+  @IsString()
+  @IsNotEmpty()
+  sku: string;
+
+  @ApiPropertyOptional({ description: '商品分类' })
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiProperty({ description: '供应商报价' })
+  @IsNumber()
+  supplierPrice: number;
+
+  @ApiPropertyOptional({ description: '建议零售价' })
+  @IsOptional()
+  @IsNumber()
+  suggestedPrice?: number;
+
+  @ApiPropertyOptional({ description: '当前库存' })
+  @IsOptional()
+  @IsNumber()
+  stockQuantity?: number;
+
+  @ApiPropertyOptional({ description: '安全库存' })
+  @IsOptional()
+  @IsNumber()
+  safetyStock?: number;
+
+  @ApiPropertyOptional({ description: '是否启用' })
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
+
+  @ApiPropertyOptional({ description: '是否为推荐商品' })
+  @IsOptional()
+  @IsBoolean()
+  isRecommended?: boolean;
+
+  @ApiPropertyOptional({ description: '优先级' })
+  @IsOptional()
+  @IsNumber()
+  priority?: number;
+
+  @ApiPropertyOptional({ description: '商品规格' })
+  @IsOptional()
+  @IsObject()
+  specifications?: Record<string, any>;
+
+  @ApiPropertyOptional({ description: '商品图片' })
+  @IsOptional()
+  @IsString()
+  imageUrl?: string;
+
+  @ApiPropertyOptional({ description: '商品描述' })
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

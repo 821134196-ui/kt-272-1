@@ -1,0 +1,28 @@
+{
+  "name": "@giftbox/enterprise-order",
+  "version": "1.0.0",
+  "description": "企业订单管理模块",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@giftbox/common": "*",
+    "@giftbox/approval": "*",
+    "@nestjs/common": "^10.0.0",
+    "@nestjs/core": "^10.0.0",
+    "@nestjs/swagger": "^7.0.0",
+    "@nestjs/typeorm": "^10.0.0",
+    "class-validator": "^0.14.0",
+    "class-transformer": "^0.5.1",
+    "typeorm": "^0.3.17",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.1.0",
+    "rimraf": "^5.0.0"
+  }
+}

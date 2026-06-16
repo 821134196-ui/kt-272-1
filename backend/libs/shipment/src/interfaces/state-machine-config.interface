@@ -1,0 +1,91 @@
+import { ShipmentStatus, ShipmentBatchStatus, StockReplacementStatus } from '../enums';
+import { IStateMachineConfig } from '@giftbox/common';
+
+export const shipmentStateMachineConfig: IStateMachineConfig<ShipmentStatus> = {
+  name: 'ShipmentStateMachine',
+  initialState: ShipmentStatus.PENDING,
+  transitions: [
+    {
+      from: ShipmentStatus.PENDING,
+      to: ShipmentStatus.PACKING,
+    },
+    {
+      from: ShipmentStatus.PACKING,
+      to: ShipmentStatus.SHIPPED,
+    },
+    {
+      from: ShipmentStatus.SHIPPED,
+      to: ShipmentStatus.IN_TRANSIT,
+    },
+    {
+      from: ShipmentStatus.IN_TRANSIT,
+      to: ShipmentStatus.DELIVERED,
+    },
+    {
+      from: [ShipmentStatus.PENDING, ShipmentStatus.PACKING, ShipmentStatus.SHIPPED],
+      to: ShipmentStatus.FAILED,
+    },
+    {
+      from: [ShipmentStatus.IN_TRANSIT, ShipmentStatus.DELIVERED],
+      to: ShipmentStatus.RETURNED,
+    },
+    {
+      from: ShipmentStatus.FAILED,
+      to: ShipmentStatus.PACKING,
+    },
+  ],
+};
+
+export const shipmentBatchStateMachineConfig: IStateMachineConfig<ShipmentBatchStatus> = {
+  name: 'ShipmentBatchStateMachine',
+  initialState: ShipmentBatchStatus.PENDING,
+  transitions: [
+    {
+      from: ShipmentBatchStatus.PENDING,
+      to: ShipmentBatchStatus.PACKING,
+    },
+    {
+      from: ShipmentBatchStatus.PACKING,
+      to: ShipmentBatchStatus.SHIPPED,
+    },
+    {
+      from: ShipmentBatchStatus.SHIPPED,
+      to: ShipmentBatchStatus.IN_TRANSIT,
+    },
+    {
+      from: ShipmentBatchStatus.IN_TRANSIT,
+      to: ShipmentBatchStatus.DELIVERED,
+    },
+    {
+      from: [ShipmentBatchStatus.PENDING, ShipmentBatchStatus.PACKING, ShipmentBatchStatus.SHIPPED],
+      to: ShipmentBatchStatus.FAILED,
+    },
+    {
+      from: ShipmentBatchStatus.FAILED,
+      to: ShipmentBatchStatus.PACKING,
+    },
+  ],
+};
+
+export const stockReplacementStateMachineConfig: IStateMachineConfig<StockReplacementStatus> = {
+  name: 'StockReplacementStateMachine',
+  initialState: StockReplacementStatus.PENDING,
+  transitions: [
+    {
+      from: StockReplacementStatus.PENDING,
+      to: StockReplacementStatus.APPROVED,
+    },
+    {
+      from: StockReplacementStatus.PENDING,
+      to: StockReplacementStatus.REJECTED,
+    },
+    {
+      from: StockReplacementStatus.APPROVED,
+      to: StockReplacementStatus.COMPLETED,
+    },
+    {
+      from: [StockReplacementStatus.PENDING, StockReplacementStatus.APPROVED],
+      to: StockReplacementStatus.CANCELLED,
+    },
+  ],
+};

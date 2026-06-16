@@ -1,0 +1,41 @@
+import { ShipmentBatchStatus } from '../enums';
+
+export interface IShipmentProgress {
+  shipmentId: string;
+  orderId: string;
+  orderNo: string;
+  totalQuantity: number;
+  shippedQuantity: number;
+  batchCount: number;
+  completedBatchCount: number;
+  progressPercent: number;
+  estimatedDeliveryDate?: Date;
+  actualShipDate?: Date;
+  actualDeliveryDate?: Date;
+  batches: IBatchProgress[];
+}
+
+export interface IBatchProgress {
+  batchId: string;
+  batchNumber: number;
+  status: ShipmentBatchStatus;
+  quantity: number;
+  progressPercent: number;
+  carrierCode?: string;
+  trackingNumber?: string;
+  estimatedDeliveryDate?: Date;
+  actualShipDate?: Date;
+  actualDeliveryDate?: Date;
+}
+
+export interface IProgressAggregationResult {
+  totalShipments: number;
+  pendingCount: number;
+  packingCount: number;
+  shippedCount: number;
+  inTransitCount: number;
+  deliveredCount: number;
+  failedCount: number;
+  returnedCount: number;
+  averageProgress: number;
+}

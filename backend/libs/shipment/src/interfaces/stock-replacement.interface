@@ -1,0 +1,41 @@
+export interface IReplacementSuggestion {
+  itemId: string;
+  itemName: string;
+  sku: string;
+  price: number;
+  matchScore: number;
+  inStock: boolean;
+  stockQuantity: number;
+  category?: string;
+  attributes?: Record<string, any>;
+}
+
+export interface IReplacementRecommendationResult {
+  originalItemId: string;
+  originalItemName: string;
+  originalSku: string;
+  suggestions: IReplacementSuggestion[];
+  bestMatch?: IReplacementSuggestion;
+}
+
+export interface IReplacementApprovalData {
+  replacementId: string;
+  shipmentId: string;
+  orderId: string;
+  originalItem: {
+    id: string;
+    name: string;
+    sku: string;
+    quantity: number;
+  };
+  suggestedReplacements: IReplacementSuggestion[];
+  selectedReplacement?: {
+    id: string;
+    name: string;
+    sku: string;
+    quantity: number;
+  };
+  approvalRequired: boolean;
+  status: string;
+  createdAt: Date;
+}

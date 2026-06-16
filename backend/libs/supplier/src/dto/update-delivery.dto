@@ -1,0 +1,49 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsArray, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+class DeliveryItemDto {
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '交付数量' })
+  @IsNumber()
+  deliveredQuantity: number;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}
+
+export class UpdateDeliveryDto {
+  @ApiProperty({ description: '生产计划ID' })
+  @IsUUID()
+  planId: string;
+
+  @ApiProperty({ description: '交付明细' })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => DeliveryItemDto)
+  items: DeliveryItemDto[];
+
+  @ApiPropertyOptional({ description: '物流单号' })
+  @IsOptional()
+  @IsString()
+  trackingNumber?: string;
+
+  @ApiPropertyOptional({ description: '物流公司' })
+  @IsOptional()
+  @IsString()
+  logisticsCompany?: string;
+
+  @ApiPropertyOptional({ description: '实际到货时间' })
+  @IsOptional()
+  actualArrivalDate?: Date;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

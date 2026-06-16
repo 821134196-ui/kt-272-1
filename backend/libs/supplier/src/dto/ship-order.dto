@@ -1,0 +1,33 @@
+import { IsOptional, IsString, IsUUID, IsDateString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+export class ShipOrderDto {
+  @ApiProperty({ description: '生产计划ID' })
+  @IsUUID()
+  planId: string;
+
+  @ApiPropertyOptional({ description: '物流单号' })
+  @IsOptional()
+  @IsString()
+  trackingNumber?: string;
+
+  @ApiPropertyOptional({ description: '物流公司' })
+  @IsOptional()
+  @IsString()
+  logisticsCompany?: string;
+
+  @ApiPropertyOptional({ description: '发货时间' })
+  @IsOptional()
+  @IsDateString()
+  shippedAt?: string;
+
+  @ApiPropertyOptional({ description: '预计到货时间' })
+  @IsOptional()
+  @IsDateString()
+  expectedArrivalDate?: string;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}

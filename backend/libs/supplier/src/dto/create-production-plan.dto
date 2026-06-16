@@ -1,0 +1,68 @@
+import { IsNotEmpty, IsString, IsUUID, IsNumber, IsOptional, IsArray, ValidateNested, IsDateString } from 'class-validator';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ICreateProductionPlanItem } from '../interfaces';
+
+class ProductionPlanItemDto {
+  @ApiProperty({ description: '商品ID' })
+  @IsUUID()
+  itemId: string;
+
+  @ApiProperty({ description: '商品名称' })
+  @IsString()
+  itemName: string;
+
+  @ApiProperty({ description: 'SKU' })
+  @IsString()
+  sku: string;
+
+  @ApiProperty({ description: '数量' })
+  @IsNumber()
+  quantity: number;
+
+  @ApiProperty({ description: '单价' })
+  @IsNumber()
+  unitPrice: number;
+}
+
+export class CreateProductionPlanDto {
+  @ApiProperty({ description: '供应商ID' })
+  @IsUUID()
+  supplierId: string;
+
+  @ApiPropertyOptional({ description: '订单ID' })
+  @IsOptional()
+  @IsUUID()
+  orderId?: string;
+
+  @ApiPropertyOptional({ description: '订单编号' })
+  @IsOptional()
+  @IsString()
+  orderNo?: string;
+
+  @ApiProperty({ description: '商品明细' })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ProductionPlanItemDto)
+  itemDetails: ProductionPlanItemDto[];
+
+  @ApiPropertyOptional({ description: '计划开始日期' })
+  @IsOptional()
+  @IsDateString()
+  planStartDate?: string;
+
+  @ApiPropertyOptional({ description: '计划完成日期' })
+  @IsOptional()
+  @IsDateString()
+  planEndDate?: string;
+
+  @ApiPropertyOptional({ description: '预计到货时间' })
+  @IsOptional()
+  @IsDateString()
+  expectedArrivalDate?: string;
+
+  @ApiPropertyOptional({ description: '备注' })
+  @IsOptional()
+  @IsString()
+  remark?: string;
+}
